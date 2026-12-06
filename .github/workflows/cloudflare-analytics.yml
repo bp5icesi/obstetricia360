@@ -1,0 +1,64 @@
+name: Cloudflare Web Analytics
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - '**/*.html'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cloudflare-analytics
+  cancel-in-progress: false
+
+jobs:
+  analytics:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Integrar Cloudflare Analytics
+        run: |
+          python3 <<'PY'
+          from pathlib import Path
+          import re
+
+          snippet = """<!-- Cloudflare Web Analytics -->
+          <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "38a6945d385742c9ae0bfba898e8d664"}'></script>
+          <!-- End Cloudflare Web Analytics -->"""
+
+          for path in Path('.').rglob('*.html'):
+              if any(p.startswith('.') for p in path.parts):
+                  continue
+              content = path.read_bytes().decode('utf-8')
+              if 'static.cloudflareinsights.com/beacon.min.js' in content:
+                  continue
+              if re.search(r'</body\s*>', content, re.I):
+                  content = re.sub(
+                      r'</body\s*>',
+                      lambda m: snippet + '\n' + m.group(0),
+                      content,
+                      count=1,
+                      flags=re.I
+                  )
+                  path.write_bytes(content.encode('utf-8'))
+                  print(f'Actualizado: {path}')
+          PY
+
+      - name: Guardar cambios
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- '*.html'
+          if git diff --cached --quiet; then
+            echo "No hay cambios pendientes"
+          else
+            git commit -m "Integrar Cloudflare Web Analytics"
+            git push
+          fi
