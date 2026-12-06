@@ -35,4 +35,7 @@
 const explanations=["El antecedente de hipotiroidismo exige evaluar control tiroideo durante el embarazo.","La función renal, la excreción urinaria de proteínas, las transaminasas y las plaquetas basales facilitan la evaluación de una posible preeclampsia sobreagregada.","La microcitosis no explicada por ferropenia obliga a considerar hemoglobinopatías.","El antecedente de muerte fetal inexplicada justifica valorar SAF; los ANA se reservan para sospecha clínica de autoinmunidad."];
 function check(button){const q=button.closest('.question');const choice=q.querySelector('input:checked');const out=q.querySelector('.feedback');if(!choice){out.hidden=false;out.className='feedback bad';out.textContent='Selecciona una respuesta.';return}const good=choice.value===q.dataset.answer;out.hidden=false;out.className='feedback '+(good?'ok':'bad');out.textContent=(good?'Correcto. ':'Revisa tu respuesta. ')+explanations[Array.from(document.querySelectorAll('.question')).indexOf(q)]}
 function resetCases(){document.querySelectorAll('.question input').forEach(i=>i.checked=false);document.querySelectorAll('.feedback').forEach(f=>{f.hidden=true;f.textContent=''})}
-</script></body></html>
+</script><!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "38a6945d385742c9ae0bfba898e8d664"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body></html>

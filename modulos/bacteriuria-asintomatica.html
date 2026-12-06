@@ -66,4 +66,7 @@ function render(){quiz.innerHTML='';score.textContent='';cases.forEach((c,i)=>{c
 function check(i,j,section){const f=section.querySelector('.feedback');const correct=j===cases[i].a;f.className='feedback '+(correct?'good':'bad');f.style.display='block';f.textContent=(correct?'Correcto. ':'Revisa tu respuesta. ')+cases[i].e;const selections=cases.map((_,n)=>document.querySelector(`input[name="case-${n}"]:checked`));score.textContent=selections.every(Boolean)?`Resultado: ${selections.filter((input,n)=>Number(input.value)===cases[n].a).length} de ${cases.length} respuestas correctas.`:''}
 document.getElementById('reset').addEventListener('click',render);render();
 </script>
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "38a6945d385742c9ae0bfba898e8d664"}'></script>
+<!-- End Cloudflare Web Analytics -->
 </body></html>
